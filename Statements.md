@@ -69,7 +69,7 @@ for(inti = 1; i < 2; i++)
 ### Usage
 
 ```c#
-Statement.Jump.ReturnTrue();;
+Statement.Jump.ReturnTrue();
 ```
 
 ### Result
@@ -89,7 +89,7 @@ return true;
 ### Usage
 
 ```c#
-Statement.Selection.If(new ValueArgument(2), new ValueArgument(3), ConditionalStatements.Equal, BodyGenerator.Create()
+Statement.Selection.If(new ValueArgument(2), new ValueArgument(3), ConditionalStatements.Equal, BodyGenerator.Create())
 ```
 
 ### Result
