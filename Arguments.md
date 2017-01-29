@@ -9,6 +9,7 @@
 - `DictionaryInitializationArgument`
 - `TypeOfArgument`
 - `ParenthesizedLambdaArgument`
+- `BinaryExpressionArgument`
 
 ## ValueArgument
 
@@ -123,16 +124,30 @@ Statement.Expression.Invoke("Method", new List<IArgument> { new TypeOfArgument(t
 Method(typeof(int));
 ```
 
-## ParenthesizedLambdaArgument`
+## ParenthesizedLambdaArgument
 
 ### Usage
 
 ```c#
-Statement.Expression.Invoke("Method", new List<IArgument> { new ParenthesizedLambdaArgument(Statement.Expression.Invoke(new MethodReference("Do").AsExpression()));
+Statement.Expression.Invoke("Method", new List<IArgument> { new ParenthesizedLambdaArgument(Statement.Expression.Invoke(new MethodReference("Do").AsExpression())});
 ```
 
 ### Result
 
 ```c#
-Method(() => Do();
+Method(() => Do());
+```
+
+## BinaryExpressionArgument`
+
+### Usage
+
+```c#
+Statement.Expression.Invoke("Method", new List<IArgument> { new BinaryExpressionArgument(new MathBinaryExpression(new ConstantReference(1), new ConstantReference(2), MathOperators.Add ))});
+```
+
+### Result
+
+```c#
+Method(1+2);
 ```
