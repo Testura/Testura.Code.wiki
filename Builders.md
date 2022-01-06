@@ -62,14 +62,14 @@ var classBuilder = new ClassBuilder("Cat", "Models");
             var @class = classBuilder
                 .WithUsings("System")
                 .WithProperties(
-                    PropertyGenerator.Create(new Property("Name", typeof(string), PropertyTypes.GetAndSet, new List<Modifiers> { Modifiers.Public } )), 
-                    PropertyGenerator.Create(new Property("Age", typeof(int), PropertyTypes.GetAndSet, new List<Modifiers> { Modifiers.Public })))
+                    PropertyGenerator.Create(new AutoProperty("Name", typeof(string), PropertyTypes.GetAndSet, new List<Modifiers> { Modifiers.Public } )), 
+                    PropertyGenerator.Create(new AutoProperty("Age", typeof(int), PropertyTypes.GetAndSet, new List<Modifiers> { Modifiers.Public })))
                 .WithConstructor(
                     ConstructorGenerator.Create(
                         "Cat",
                         BodyGenerator.Create(
-                            Statement.Decleration.Assign("Name", ReferenceGenerator.Create(new VariableReference("name"))),
-                            Statement.Decleration.Assign("Age", ReferenceGenerator.Create(new VariableReference("age")))),
+                            Statement.Declaration.Assign("Name", ReferenceGenerator.Create(new VariableReference("name"))),
+                            Statement.Declaration.Assign("Age", ReferenceGenerator.Create(new VariableReference("age")))),
                         new List<Parameter> { new Parameter("name", typeof(string)), new Parameter("age", typeof(int)) },
                         new List<Modifiers> { Modifiers.Public }))
                        .Build();
@@ -84,22 +84,13 @@ namespace Models
 {
     public class Cat
     {
+        public string Name { get; set; }
+        public int Age { get; set; }
+
         public Cat(string name, int age)
         {
             Name = name;
             Age = age;
-        }
-
-        public string Name
-        {
-            get;
-            set;
-        }
-
-        public int Age
-        {
-            get;
-            set;
         }
     }
 }
