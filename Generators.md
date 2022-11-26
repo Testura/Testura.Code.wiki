@@ -14,6 +14,7 @@ Generators are used to generate class members or parts of statements. Testura.Co
 - `AttributeGenerator` - Generate attributes 
 - `BodyGenerator` - Generate body to class, constructor, method etc, 
 - `ModifierGenerator` - Generate the modifiers (public, private, static, etc)
+- `PropertyGenerator` - Generate properties within a class with various getter / setter configurations
 - `ParameterGenerator` - Generate parameters to a method or constructor 
 - `ReferenceGenerator` - Generate references (see reference section)
 - `TypeGenerator` - Generate types 
